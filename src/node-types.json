@@ -3047,11 +3047,19 @@
           "named": true
         },
         {
+          "type": "type_specifier",
+          "named": true
+        },
+        {
           "type": "typealias_declaration",
           "named": true
         },
         {
           "type": "using_declaration",
+          "named": true
+        },
+        {
+          "type": "visibility_modifier",
           "named": true
         }
       ]

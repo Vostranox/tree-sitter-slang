@@ -1216,3 +1216,134 @@ void f<int N, T>(T x) {}
           (type_identifier)
           (identifier))))
     (compound_statement)))
+
+================================================================================
+Missing ";" ok after nested type definitions
+================================================================================
+
+struct Outer
+{
+    struct Inner
+    {
+        int a;
+    }
+    enum Kind
+    {
+        A,
+        B
+    }
+    int b;
+    struct Last
+    {
+        int z;
+    }
+}
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (struct_specifier
+    (type_identifier)
+    (field_declaration_list
+      (struct_specifier
+        (type_identifier)
+        (field_declaration_list
+          (field_declaration
+            (primitive_type)
+            (field_identifier))))
+      (enum_specifier
+        (type_identifier)
+        (enumerator_list
+          (enumerator
+            (identifier))
+          (enumerator
+            (identifier))))
+      (field_declaration
+        (primitive_type)
+        (field_identifier))
+      (struct_specifier
+        (type_identifier)
+        (field_declaration_list
+          (field_declaration
+            (primitive_type)
+            (field_identifier)))))))
+
+================================================================================
+Missing ";" ok after local type definition in function body
+================================================================================
+
+void main()
+{
+    struct Local
+    {
+        int a;
+    }
+    Local l;
+}
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list))
+    (compound_statement
+      (struct_specifier
+        (type_identifier)
+        (field_declaration_list
+          (field_declaration
+            (primitive_type)
+            (field_identifier))))
+      (declaration
+        (type_identifier)
+        (identifier)))))
+
+================================================================================
+Missing ";" ok after nested type definition in interface
+================================================================================
+
+interface IFoo
+{
+    struct S
+    {
+        int a;
+    }
+    void f();
+}
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (interface_specifier
+    (type_identifier)
+    (field_declaration_list
+      (struct_specifier
+        (type_identifier)
+        (field_declaration_list
+          (field_declaration
+            (primitive_type)
+            (field_identifier))))
+      (field_declaration
+        (primitive_type)
+        (function_declarator
+          (field_identifier)
+          (parameter_list))))))
+
+================================================================================
+C-style declarator after type definition still works
+================================================================================
+
+struct S
+{
+    int a;
+} gVar;
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (struct_specifier
+      (type_identifier)
+      (field_declaration_list
+        (field_declaration
+          (primitive_type)
+          (field_identifier))))
+    (identifier)))

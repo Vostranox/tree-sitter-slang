@@ -42,6 +42,12 @@ module.exports = grammar(HLSL, {
         [$._declaration_specifiers, $._declaration_prefix],
         [$._declaration_specifiers, $.expression, $._declaration_prefix],
         [$._declaration_specifiers, $.expression],
+        [$._declaration_specifiers, $._block_item],
+        [$._block_item, $._empty_declaration],
+        [$._declaration_specifiers, $._field_declaration_list_item],
+        [$._block_item, $.declaration_list],
+        [$._block_item, $._declaration_specifiers, $.declaration_list],
+        [$._block_item, $.declaration_list, $._empty_declaration],
     ]),
 
     rules: {
@@ -89,7 +95,13 @@ module.exports = grammar(HLSL, {
             seq(repeat($._declaration_prefix), $.type_specifier),
             $.typealias_declaration,
         ),
-        _block_item: ($, original) => choice(original, $.typealias_declaration),
+        _block_item: ($, original) => choice(
+            original,
+            $.typealias_declaration,
+            // Slang does not require a ';' after a type definition, so a
+            // bare type specifier is a valid statement.
+            prec.dynamic(-1, seq(repeat($._declaration_prefix), $.type_specifier)),
+        ),
 
         _declaration_prefix: $ => choice($.hlsl_attribute, $.visibility_modifier),
 
@@ -194,6 +206,9 @@ module.exports = grammar(HLSL, {
             $.associatedtype_declaration,
             $.typealias_declaration,
             prec.dynamic(-2, seq(repeat1(choice($.hlsl_attribute, $.attribute_declaration)), optional(';'))),
+            // Slang does not require a ';' after a type definition, so a
+            // nested type definition is a valid member on its own.
+            prec.dynamic(-1, seq(repeat($._declaration_prefix), $.type_specifier)),
         ),
         init_declaration: $ => prec.dynamic(10, seq(repeat($._declaration_prefix), "__init", $.parameter_list, $.compound_statement)),
         subscript_declaration: $ => seq(repeat($._declaration_prefix), "__subscript", $.parameter_list, optional($.trailing_return_type), alias(seq("{", repeat(choice($.property_get, $.property_set)), "}"), $.compound_statement)),

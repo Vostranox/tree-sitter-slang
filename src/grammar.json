@@ -269,6 +269,26 @@
         {
           "type": "SYMBOL",
           "name": "typealias_declaration"
+        },
+        {
+          "type": "PREC_DYNAMIC",
+          "value": -1,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "REPEAT",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_declaration_prefix"
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "type_specifier"
+              }
+            ]
+          }
         }
       ]
     },
@@ -5865,6 +5885,26 @@
                     "type": "BLANK"
                   }
                 ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_DYNAMIC",
+          "value": -1,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "REPEAT",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_declaration_prefix"
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "type_specifier"
               }
             ]
           }
@@ -19426,6 +19466,32 @@
     [
       "_declaration_specifiers",
       "expression"
+    ],
+    [
+      "_declaration_specifiers",
+      "_block_item"
+    ],
+    [
+      "_block_item",
+      "_empty_declaration"
+    ],
+    [
+      "_declaration_specifiers",
+      "_field_declaration_list_item"
+    ],
+    [
+      "_block_item",
+      "declaration_list"
+    ],
+    [
+      "_block_item",
+      "_declaration_specifiers",
+      "declaration_list"
+    ],
+    [
+      "_block_item",
+      "declaration_list",
+      "_empty_declaration"
     ]
   ],
   "precedences": [
