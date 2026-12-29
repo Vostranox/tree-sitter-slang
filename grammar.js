@@ -92,7 +92,8 @@ module.exports = grammar(HLSL, {
         _top_level_statement: ($, original) => choice(
             original,
             $.import_statement,
-            seq(repeat($._declaration_prefix), $.type_specifier),
+            // As in _block_item: a bare type loses to a function definition.
+            prec.dynamic(-1, seq(repeat($._declaration_prefix), $.type_specifier)),
             $.typealias_declaration,
         ),
         _block_item: ($, original) => choice(
